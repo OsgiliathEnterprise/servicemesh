@@ -40,9 +40,9 @@
     company_ad_password: '123ADmPass'
 - name: Prepare IPA clients
   hosts:
-    - all
+   - all
   roles:
-    - role: tcharl.ansible_nameserver
+   - role: tcharl.ansible_nameserver
   vars:
     standalone_role: False
     secure_logs: False
@@ -98,8 +98,8 @@
   roles:
     - role: tcharl.kube_certmanager
   vars:
-    standalone_role: False
     secure_logs: False
+    standalone_role: True
     skip_hostname_assert: True
     skip_nameserver_assert: True
     preferred_nic: "ens6"
