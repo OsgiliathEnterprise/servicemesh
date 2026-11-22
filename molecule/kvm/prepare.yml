@@ -25,9 +25,7 @@
     company_ad_password: '123ADmPass'
 
 - name: Prepare IPA clients
-  hosts:
-    - master.osgiliath.test
-    - node1.osgiliath.test
+  hosts: kube_master,kube_node
   roles:
     - role: tcharl.ansible_securehost
   vars:
@@ -81,8 +79,7 @@
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare Kubernetes
-  hosts:
-    - master.osgiliath.test
+  hosts: kube_master
   roles:
     - role: tcharl.ansible_orchestration_cli
   vars:
@@ -97,10 +94,7 @@
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare Cert-Manager
-  hosts:
-    - idm.osgiliath.test
-    - master.osgiliath.test
-    - node1.osgiliath.test
+  hosts: kube_master
   roles:
     - role: tcharl.kube_certmanager
   vars:

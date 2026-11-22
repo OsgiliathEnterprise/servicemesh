@@ -1,7 +1,6 @@
 ---
 - name: Converge master
-  hosts:
-    - kube_master
+  hosts: kube_master
   vars:
     hostname_reboot: false
     preferred_nic: "ens6"

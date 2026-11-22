@@ -9,7 +9,6 @@
       changed_when: false
       become: true
 
-
 - name: Prepare IDM
   hosts:
     - idm.osgiliath.test
@@ -25,9 +24,7 @@
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare IPA clients
-  hosts:
-    - master.osgiliath.test
-    - node1.osgiliath.test
+  hosts: kube_master,kube_node
   roles:
     - role: tcharl.ansible_securehost
   vars:
@@ -56,9 +53,7 @@
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: configure containerization prereq # Execute master and nodes at the same time: one fact is created by the master and reused by nodes
-  hosts: # use this order: master should be created before node
-    - master.osgiliath.test
-    - node1.osgiliath.test
+  hosts: kube_master,kube_node
   roles:
     - role: geerlingguy.containerd
     - role: geerlingguy.swap
@@ -67,9 +62,7 @@
   become: Yes
 
 - name: Prepare Kubernetes
-  hosts:
-    - master.osgiliath.test
-    - node1.osgiliath.test
+  hosts: kube_master,kube_node
   roles:
     - role: tcharl.ansible_orchestration
   vars:
@@ -84,8 +77,7 @@
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare Kubernetes
-  hosts:
-    - master.osgiliath.test
+  hosts: kube_master
   roles:
     - role: tcharl.ansible_orchestration_cli
   vars:
@@ -100,10 +92,7 @@
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare Cert-Manager
-  hosts:
-    - idm.osgiliath.test
-    - master.osgiliath.test
-    - node1.osgiliath.test
+  hosts: kube_master
   roles:
     - role:  tcharl.kube_certmanager
   vars:
