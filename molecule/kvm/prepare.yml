@@ -94,7 +94,7 @@
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare Cert-Manager
-  hosts: kube_master
+  hosts: all
   roles:
     - role: tcharl.kube_certmanager
   vars:
