@@ -1,5 +1,5 @@
 ---
 # defaults file for ansible-orchestration
 configure_mesh: Yes
-calico_version: v3.33.0
-istio_version: 1.28.1
+calico_version: v3.33.1
+istio_version: 1.32.1
