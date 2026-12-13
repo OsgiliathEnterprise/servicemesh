@@ -91,7 +91,7 @@
     release_namespace: istio-system
     kubeconfig: "{{ kube_config_path }}"
     wait: true
-    wait_timeout: 300
+    timeout: 300
   loop:
     - istio-ingress
     - istio-egress
