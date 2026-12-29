@@ -1,8 +1,12 @@
 """Role tests for Istio and Calico application-layer policy."""
+import testinfra.utils.ansible_runner
 import json
 import time
+import os
 
-testinfra_hosts = ["master.osgiliath.test"]
+testinfra_hosts = testinfra.utils.ansible_runner.AnsibleRunner(
+    os.environ["MOLECULE_INVENTORY_FILE"]
+).get_hosts("kube_master")
 
 ALP_NS = "alp-policy-test"
 POLICY_SYNC_LOG = "Successfully connected to Policy Sync server"

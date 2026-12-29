@@ -1,4 +1,10 @@
-.idea
+.idea/*
+!.idea/.gitignore
+!.idea/misc.xml
+!.idea/modules.xml
+!.idea/*.iml
+!.idea/pyProjectModel.xml
+!.idea/vcs.xml
 **/*__pycache__*
 .cache
 build
@@ -6,3 +12,4 @@ build
 .tox
 .poetry
 dist/
+.molecule-domain.*

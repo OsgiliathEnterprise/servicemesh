@@ -11,7 +11,7 @@
 
 - name: Prepare IDM
   hosts:
-    - idm.osgiliath.test
+    - ipaservers
   roles:
     - role: tcharl.freeipa_server
   vars:
@@ -20,7 +20,7 @@
     skip_nameserver_assert: True
     preferred_nic: "ens5"
     idm_preferred_nic: "ens5"
-    company_domain: osgiliath.test
+    company_domain: "{{ lookup('env', 'MOLECULE_DOMAIN') | default('mesh.test', true) }}"
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare IPA clients
@@ -34,7 +34,7 @@
     skip_nameserver_assert: True
     preferred_nic: "ens5"
     idm_preferred_nic: "ens5"
-    company_domain: osgiliath.test
+    company_domain: "{{ lookup('env', 'MOLECULE_DOMAIN') | default('mesh.test', true) }}"
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare Nameservers
@@ -49,7 +49,7 @@
     skip_nameserver_assert: True
     preferred_nic: "ens5"
     idm_preferred_nic: "ens5"
-    company_domain: osgiliath.test
+    company_domain: "{{ lookup('env', 'MOLECULE_DOMAIN') | default('mesh.test', true) }}"
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: configure containerization prereq # Execute master and nodes at the same time: one fact is created by the master and reused by nodes
@@ -73,7 +73,7 @@
     preferred_nic: "ens5"
     idm_preferred_nic: "ens5"
     master_preferred_nic: "ens5"
-    company_domain: osgiliath.test
+    company_domain: "{{ lookup('env', 'MOLECULE_DOMAIN') | default('mesh.test', true) }}"
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare Kubernetes
@@ -88,7 +88,7 @@
     preferred_nic: "ens5"
     idm_preferred_nic: "ens5"
     master_preferred_nic: "ens5"
-    company_domain: osgiliath.test
+    company_domain: "{{ lookup('env', 'MOLECULE_DOMAIN') | default('mesh.test', true) }}"
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
 - name: Prepare Cert-Manager
@@ -103,6 +103,6 @@
     preferred_nic: "ens5"
     idm_preferred_nic: "ens5"
     master_preferred_nic: "ens5"
-    company_domain: osgiliath.test
+    company_domain: "{{ lookup('env', 'MOLECULE_DOMAIN') | default('mesh.test', true) }}"
     company_realm_password: '123ADMin'
     company_ad_password: '123ADmPass'
