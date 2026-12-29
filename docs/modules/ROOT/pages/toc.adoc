@@ -1,0 +1,18 @@
+= Table of Contents — Istio Strict mTLS Mesh
+:description: Complete Diataxis index for the tcharl.servicemesh Antora documentation fragment.
+
+[.lead]
+Browse all documentation articles for `tcharl.servicemesh` organized by **Why**, **What**, and **How**.
+
+== Why — Value & Rationale
+
+* **Explanation:** xref:why/explanation/zero-trust-strict-mtls-and-alp.adoc[Zero-Trust East-West mTLS & Calico L7 Policy]
+
+== What — Architecture
+
+* **Explanation:** xref:what/explanation/istio-dikastes-mesh-architecture.adoc[Istio Gateways, Dikastes Sidecars & Felix Sync]
+
+== How — Operations & Reference
+
+* **How-To Guide:** xref:how/how-to/use-service-mesh-user.adoc[Route and Secure Workloads with the Istio Service Mesh]
+* **Reference:** xref:how/reference/role-variables.adoc[Role Variables Reference]

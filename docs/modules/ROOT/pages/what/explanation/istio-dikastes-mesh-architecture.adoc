@@ -1,0 +1,15 @@
+= Istio Gateways, Dikastes Sidecars & Felix Sync
+:description: How tcharl.servicemesh configures Felix policy sync, waits for csi.tigera.io, renders Istio manifests idempotently, and patches Dikastes onto gateways.
+:keywords: policySyncPathPrefix nodeagent, csi.tigera.io dikastes, istioctl manifest generate, failurePolicy Fail
+
+[.lead]
+Running on `kube_master`, `tcharl.servicemesh` integrates the Tigera-managed Calico dataplane with a pinned Istio control plane (`istio_version`) and ingress/egress gateways.
+
+image::architecture.svg[tcharl.servicemesh runtime architecture]
+
+== Convergence Pipeline
+
+* **Felix Policy Sync & Tigera CSI readiness:** Patches Calico's `default` `FelixConfiguration` with `policySyncPathPrefix: /var/run/nodeagent` and waits for the Tigera operator's `CSIDriver/csi.tigera.io` and `DaemonSet/csi-node-driver` (`calico-system`) to become ready on every scheduled node (avoiding conflicting standalone `csi-driver.yaml` selector re-applies).
+* **Legacy Helm cleanup & deterministic `istioctl` rendering:** Removes any legacy Helm-managed Istio releases (`istio-ingress`, `istio-egress`, `istiod`, `istio-base`), downloads the pinned `istioctl` matching `istio_version`, renders `istio-operator-dikastes.yml.j2`, and normalizes the validator webhook's `failurePolicy` to `Fail` so subsequent converges remain drift-free against `istiod`'s day-2 webhook controller.
+* **Gateway Dikastes strategic-merge patch:** Because Istio gateway Deployments run in router mode (`sidecar.istio.io/inject: "false"`), the role applies a strategic-merge patch to both `istio-ingressgateway` and `istio-egressgateway` adding the `calico/calico:<calico_version>` `dikastes` container (`calico component dikastes server`), health probes, in-memory `/var/run/dikastes` socket volume, and `csi.tigera.io` `/var/run/felix` volume.
+* **Mesh-wide `STRICT` mTLS & Envoy `ext_authz`:** Applies `PeerAuthentication/default-strict-mode` in `istio-system` (`mtls.mode: STRICT`) and Calico's `istio-app-layer-policy-envoy-v3.yaml` `EnvoyFilter` so opted-in workloads enforce Calico L7 rules (denying unmatched HTTP requests with `HTTP 403`).

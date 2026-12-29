@@ -1,0 +1,9 @@
+* xref:index.adoc[Overview (Why · What · How)]
+* xref:toc.adoc[Table of Contents]
+* Why
+** xref:why/explanation/zero-trust-strict-mtls-and-alp.adoc[Zero-Trust East-West mTLS & Calico L7 Policy]
+* What
+** xref:what/explanation/istio-dikastes-mesh-architecture.adoc[Istio Gateways, Dikastes Sidecars & Felix Sync]
+* How
+** xref:how/how-to/use-service-mesh-user.adoc[Route & Secure Workloads with Istio]
+** xref:how/reference/role-variables.adoc[Role Variables Reference]

@@ -1,0 +1,31 @@
+= Istio Strict mTLS Mesh (`tcharl.servicemesh`)
+:description: Istio service mesh with mesh-wide STRICT mTLS PeerAuthentication, ingress/egress gateways, and Calico Dikastes L7 application-layer policy enforcement.
+:keywords: istio service mesh kubernetes, istio strict mtls peerauthentication, calico dikastes alp, istio-ingressgateway, tcharl.servicemesh
+
+[.lead]
+include::partial$pitch.adoc[]
+
+== Why — Value & Lifecycle Position
+
+* **Zero-trust east-west traffic by default:** Enforces `PeerAuthentication` (`default-strict-mode` with `mtls.mode: STRICT`) across the entire mesh so plaintext lateral movement between pods is rejected.
+* **Unified L3/L4 + L7 Calico policy:** Pairs Istio sidecars with Calico **Dikastes** over the Tigera `csi.tigera.io` CSI driver so operators author one unified set of Calico network and HTTP application-layer policies.
+* **Runs right after `cert-manager` (`2.10` → `2.11`):** Executes once `ClusterIssuer/ipa` (xref:kube-certmanager::index.adoc[FreeIPA ACME cert-manager]) is available to mint TLS secrets for `istio-ingressgateway`, and before `tcharl.reverse_proxy` (`2.12`) routes external HTTPS traffic to cluster gateways.
+* Rationale: xref:why/explanation/zero-trust-strict-mtls-and-alp.adoc[Zero-Trust East-West mTLS & Calico L7 Policy].
+
+== What — Illustrated Architecture
+
+image::architecture.svg[tcharl.servicemesh Istio STRICT mTLS and Calico Dikastes architecture]
+
+`tcharl.servicemesh` patches Calico Felix (`policySyncPathPrefix: /var/run/nodeagent`), verifies `csi-node-driver` across all nodes, renders and applies `istiod` + ingress/egress gateways via `istioctl manifest generate`, injects `dikastes` sidecars onto both gateways, and applies `PeerAuthentication` + Envoy authorization filters. See xref:what/explanation/istio-dikastes-mesh-architecture.adoc[Istio Gateways, Dikastes Sidecars & Felix Sync].
+
+== How — Quick Usage & Configuration
+
+[source,bash]
+----
+kubectl label namespace <your-namespace> istio-injection=enabled
+kubectl -n <your-namespace> rollout restart deployment
+----
+
+* Step-by-step recipe: xref:how/how-to/use-service-mesh-user.adoc[Route and secure workloads with the Istio service mesh]
+* Variables: xref:how/reference/role-variables.adoc[Role variables reference]
+* Full index: xref:toc.adoc[Fragment Table of Contents]

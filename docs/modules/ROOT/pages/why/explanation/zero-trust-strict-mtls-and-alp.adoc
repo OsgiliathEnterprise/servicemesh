@@ -1,0 +1,12 @@
+= Zero-Trust East-West mTLS & Calico L7 Policy
+:description: Why Osgiliath pairs Istio sidecar STRICT mTLS with Calico Dikastes application-layer policy instead of plaintext CNI routing or Istio ambient mode.
+:keywords: istio strict mtls rationale, calico dikastes vs ambient mode, kubernetes l7 network policy
+
+[.lead]
+Perimeter TLS at the edge reverse proxy protects traffic entering the LAN, but without an in-cluster service mesh, pod-to-pod traffic inside Kubernetes travels in plaintext and relies solely on IP-based L3/L4 filtering.
+
+== Why Sidecar Istio + Calico Dikastes?
+
+* **Cryptographic workload identity (`STRICT` mTLS):** Every mesh-enrolled pod receives an automatic SPIFFE certificate from `istiod`. `default-strict-mode` ensures all east-west calls are mutually authenticated and encrypted in transit.
+* **Why sidecar mode instead of Istio Ambient mode:** Calico application-layer policies (ALP) rely on the per-pod **Dikastes** authorization sidecar communicating with Envoy over a shared memory UNIX socket (`/var/run/dikastes/dikastes.sock`) and reading Felix policy updates over `csi.tigera.io`. Because Calico ALP is incompatible with sidecarless Ambient mode, Osgiliath deliberately deploys sidecar Istio with Dikastes injection templates.
+* **Clean separation of edge vs. cluster ingress:** External requests terminate public Let's Encrypt TLS on `rpi3` (xref:reverse-proxy::index.adoc[Let's Encrypt Reverse Proxy]), re-encrypt over FreeIPA-verified HTTPS to `istio-ingressgateway` (backed by xref:kube-certmanager::index.adoc[FreeIPA ACME cert-manager]), and enter the strict mTLS mesh.

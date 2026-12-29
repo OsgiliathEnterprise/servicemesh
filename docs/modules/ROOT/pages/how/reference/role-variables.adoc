@@ -1,0 +1,17 @@
+= Role Variables Reference (`tcharl.servicemesh`)
+:description: Default configuration variables for tcharl.servicemesh extracted from defaults/main.yml.
+:keywords: tcharl.servicemesh variables, istio_version, calico_version, configure_mesh
+
+[.lead]
+Top-level default variables defined in `ansible/roles/tcharl.servicemesh/defaults/main.yml`. Overriding `istio_version` selects the same version for both the downloaded `istioctl` binary and the rendered Istio mesh manifests.
+
+// BEGIN AUTO-GENERATED: variables:tcharl.servicemesh -- do not edit between markers
+[cols="2,2,3",options="header"]
+|===
+|Variable |Default |Comment
+
+|`configure_mesh` |`Yes` |defaults file for ansible-orchestration
+|`calico_version` |`v3.33.1` |-
+|`istio_version` |`1.32.1` |-
+|===
+// END AUTO-GENERATED

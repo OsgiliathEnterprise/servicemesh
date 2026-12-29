@@ -1,0 +1,1 @@
+**Deploys Istio with mesh-wide `STRICT` mTLS and Calico Dikastes application-layer policy (ALP) enforcement (`tcharl.servicemesh`)** from `kube_master` — encrypting east-west pod traffic automatically and wiring `istio-ingressgateway` / `istio-egressgateway` to Calico's `csi.tigera.io` Felix policy-sync socket.
