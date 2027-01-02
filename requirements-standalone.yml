@@ -58,9 +58,6 @@ roles:
   - name: tcharl.ansible_nameserver
     src: git+https://github.com/OsgiliathEnterprise/ansible-nameserver.git
     version: v2.0.10
-  - name: tcharl.nfs_server
-    src: git+https://github.com/OsgiliathEnterprise/nfs_server.git
-    version: v2.0.13
   - name: tcharl.nfs_client
     src: git+https://github.com/OsgiliathEnterprise/nfs_client.git
     version: v2.0.10
